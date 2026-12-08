@@ -124,7 +124,9 @@ function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]
  const el=$("voice");if(el)el.innerHTML=V?`Голос: <b>${esc(V.name)}</b> (${esc(V.lang)})`:"Английский голос не найден — установите его в настройках телефона: Универсальный доступ → Устный контент → Голоса → English.";
 }catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function speak(t,slow){try{const u=new SpeechSynthesisUtterance(t.replace(/…/g,""));if(V)u.voice=V;u.lang=V?V.lang:"en-US";u.rate=slow?.6:.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t,slow){try{const ss=speechSynthesis;
+ const go=()=>{const u=new SpeechSynthesisUtterance(t.replace(/…/g,""));if(V)u.voice=V;u.lang=V?V.lang:"en-US";u.rate=slow?.6:.9;u.volume=1;ss.resume();ss.speak(u)};
+ if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,150)}else go()}catch(e){const el=$("voice");if(el)el.textContent="Озвучка недоступна в этом браузере."}}
 const autoSay=w=>{if(auto)speak(w.en)};
 function pool(){let p=W.filter(w=>!day||w.d===day);if(onlyErr)p=p.filter(w=>S[w.id]&&S[w.id].last===0);return p}
 
