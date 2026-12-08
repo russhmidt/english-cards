@@ -65,7 +65,7 @@ h1{font-size:32px;line-height:1.05;margin:4px 0 4px;font-weight:800}
 .big{font-size:clamp(24px,6vw,34px);font-weight:800;line-height:1.15;text-wrap:balance}
 .hint{color:var(--mute);font-size:15px}
 .ans{color:var(--gold);font-size:clamp(20px,5vw,26px);font-weight:700;text-wrap:balance}
-.says{position:absolute;top:10px;right:10px;display:flex;gap:6px}.says button{min-height:40px;padding:0 12px;font-size:15px;background:transparent}
+.says{order:9;display:flex;gap:8px;justify-content:center;margin-top:8px}.says button{min-height:40px;padding:0 14px;font-size:14px;font-weight:700;background:transparent;color:var(--gold);border-color:var(--gold);border-radius:999px}
 .voice{font-size:13px;color:var(--mute);margin:-4px 0 12px}.voice b{color:var(--gold)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .acts .no{border-color:var(--bad);color:var(--bad)}.acts .yes{background:var(--gold);color:#1c2430;border-color:var(--gold);font-weight:800}
@@ -155,7 +155,7 @@ function draw(){
  if(mode==="match")return drawMatch();
  if(pos>=deck.length)return finish();
  const w=deck[pos],st=$("stage");
- const sayBtn=`<div class="says"><button id="slow" aria-label="Медленно">🐢</button><button id="say" aria-label="Произнести">🔊</button></div>`;
+ const sayBtn=`<div class="says"><button id="say">▶ Слушать</button><button id="slow">Медленно</button></div>`;
  if(mode==="cards"){
   st.innerHTML=`<div class="card tap" id="c">${sayBtn}<div class="big">${esc(q(w))}</div><div class="hint">Нажмите, чтобы перевернуть</div></div>
   <div class="acts"><button class="no" id="no">Повторить</button><button class="yes" id="yes">Знаю</button></div>`;
