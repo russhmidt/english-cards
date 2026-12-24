@@ -236,7 +236,17 @@ const W=[
  {d:13,en:"I'm not sure.",ru:"Я не уверен.",p:"айм нот шуэ"},
  {d:13,en:"Let's move on to…",ru:"Давайте перейдём к…",p:"лэтс мув он ту"},
  {d:13,en:"To sum up,",ru:"Подводя итог,",p:"ту сам ап"},
- {d:13,en:"Thank you, it was a pleasure.",ru:"Спасибо, было приятно.",p:"сэнк ю ит воз э плЕжэр"}
+ {d:13,en:"Thank you, it was a pleasure.",ru:"Спасибо, было приятно.",p:"сэнк ю ит воз э плЕжэр"},
+ {d:101,en:"Where is the check-in for flight…?",ru:"Где регистрация на рейс…?",p:"уэа из зэ чЕк-ин фор флайт"},
+ {d:101,en:"Here is my passport and ticket.",ru:"Вот мой паспорт и билет.",p:"хиэр из май пАспорт энд тИкит"},
+ {d:101,en:"I have one suitcase to check in.",ru:"У меня один чемодан в багаж.",p:"ай хэв уан сУткейс ту чек ин"},
+ {d:101,en:"Can I take this bag on board?",ru:"Можно взять эту сумку в салон?",p:"кэн ай тейк зис бэг он борд"},
+ {d:101,en:"I'd like a window seat, please.",ru:"Я бы хотел место у окна.",p:"айд лайк э уИндоу сит плиз"},
+ {d:101,en:"Which gate is it?",ru:"Какой выход на посадку?",p:"уич гейт из ит"},
+ {d:101,en:"What time is boarding?",ru:"Во сколько посадка?",p:"вот тайм из бОрдинг"},
+ {d:101,en:"Is the flight delayed?",ru:"Рейс задерживается?",p:"из зэ флайт дилЭйд"},
+ {d:101,en:"I'm here for Umrah.",ru:"Я приехал на умру.",p:"айм хиэр фор Умра"},
+ {d:101,en:"How can I get to Makkah?",ru:"Как добраться до Мекки?",p:"хау кэн ай гет ту мАкка"}
 ];
 W.forEach((w,i)=>w.id=w.d+":"+w.en);
 const K="ld-eng-v1";let S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
@@ -266,7 +276,7 @@ function pool(){let p=W.filter(w=>!day||w.d===day);if(onlyErr)p=p.filter(w=>S[w.
 
 function renderDays(){
  const ds=[...new Set(W.map(w=>w.d))];
- $("days").innerHTML=[`<button class="chip" data-d="0" aria-pressed="${!day}">Все</button>`].concat(ds.map(d=>`<button class="chip" data-d="${d}" aria-pressed="${day===d}">День ${d}</button>`)).join("");
+ $("days").innerHTML=[`<button class="chip" data-d="0" aria-pressed="${!day}">Все</button>`].concat(ds.map(d=>`<button class="chip" data-d="${d}" aria-pressed="${day===d}">${d>=100?"✈ "+(d-100):"День "+d}</button>`)).join("");
 }
 function start(){
  renderDays();
